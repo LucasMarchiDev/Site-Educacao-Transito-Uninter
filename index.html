@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Educação no Trânsito</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <h1>Educação no Trânsito 🚦</h1>
+        <p>Olá! 👋 Bem-vindo ao nosso site divertido e educativo! Aqui você vai aprender como tornar o trânsito mais seguro para todos.</p>
+    </header>
+
+
+    <main>
+        <section class="topicos">
+            <article>
+                <h2>🚦 Respeitar as Regras é Legal!</h2>
+                <p>Seguir as placas, os sinais e os limites de velocidade ajuda a salvar vidas! Você vira um super herói do trânsito! 🦸</p>
+            </article>
+            <article>
+                <h2>🚶‍♀️ Pedestres Também Têm Deveres</h2>
+                <p>Atravessar na faixa, olhar para os dois lados e prestar atenção são atitudes importantes. Dê o exemplo! 😉</p>
+            </article>
+            <article>
+                <h2>🚴‍♂️ Cuidando dos Ciclistas</h2>
+                <p>Ciclistas precisam de espaço! Motoristas devem manter distância e os ciclistas devem usar capacete e sinalizar.</p>
+            </article>
+            <article>
+                <h2>🛡️ Use Equipamentos de Segurança</h2>
+                <p>Capacete, cinto e cadeirinhas salvam vidas. Use sempre! 😄</p>
+            </article>
+        </section>
+
+        <section class="quiz">
+            <h2>🎯 Quiz: Você conhece as regras?</h2>
+            <form id="quiz-form">
+                <p><strong>1. Qual o lugar certo para atravessar?</strong></p>
+                <label><input type="radio" name="q1" value="certo"> Faixa de pedestres</label><br>
+                <label><input type="radio" name="q1" value="errado"> No meio da rua</label><br><br>
+
+                <p><strong>2. O que significa o sinal vermelho?</strong></p>
+                <label><input type="radio" name="q2" value="certo"> Parar</label><br>
+                <label><input type="radio" name="q2" value="errado"> Acelerar</label><br><br>
+
+                <p><strong>3. O que o ciclista deve usar?</strong></p>
+                <label><input type="radio" name="q3" value="certo"> Capacete</label><br>
+                <label><input type="radio" name="q3" value="errado"> Chinelo</label><br><br>
+
+                <button type="button" onclick="verificarRespostas()">Verificar</button>
+            </form>
+            <p id="resultado"></p>
+        </section>
+
+        <section class="jogo">
+            <h2>🧠 Jogo da Memória: Placas de Trânsito</h2>
+            <div class="memory-game" id="memory-game"></div>
+<button onclick="reiniciarJogo()" style="margin-top:20px">🔄 Jogar Novamente</button>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 - Lucas Filipe Marchi</p>
+    </footer>
+
+    <script>
+    function verificarRespostas() {
+        const respostas = [
+            document.querySelector('input[name="q1"]:checked'),
+            document.querySelector('input[name="q2"]:checked'),
+            document.querySelector('input[name="q3"]:checked')
+        ];
+        const resultado = document.getElementById("resultado");
+
+        if (respostas.some(r => !r)) {
+            resultado.textContent = "Responda todas as perguntas!";
+            resultado.style.color = "orange";
+            return;
+        }
+
+        const acertos = respostas.filter(r => r.value === "certo").length;
+        resultado.textContent = `Você acertou ${acertos} de 3 perguntas.`;
+        resultado.style.color = acertos === 3 ? "green" : acertos === 2 ? "blue" : "red";
+    }
+
+    function reiniciarJogo() {
+        document.getElementById("memory-game").innerHTML = "";
+        iniciarJogo();
+    }
+
+    function iniciarJogo() {
+        const emojis = ["🚦", "🚸", "⛔", "⚠️", "🚧", "🚍", "🚏", "🚨",
+                        "🚦", "🚸", "⛔", "⚠️", "🚧", "🚍", "🚏", "🚨"];
+        let firstCard = null;
+        let lock = false;
+        const gameBoard = document.getElementById("memory-game");
+        emojis.sort(() => 0.5 - Math.random());
+
+        emojis.forEach((emoji) => {
+            const card = document.createElement("div");
+            card.classList.add("memory-card");
+            card.dataset.emoji = emoji;
+            card.textContent = "";
+            card.addEventListener("click", () => {
+                if (lock || card.classList.contains("flipped")) return;
+
+                card.textContent = emoji;
+                card.classList.add("flipped");
+
+                if (!firstCard) {
+                    firstCard = card;
+                } else {
+                    lock = true;
+                    if (firstCard.dataset.emoji === card.dataset.emoji) {
+                        firstCard = null;
+                        lock = false;
+                    } else {
+                        setTimeout(() => {
+                            card.textContent = "";
+                            firstCard.textContent = "";
+                            card.classList.remove("flipped");
+                            firstCard.classList.remove("flipped");
+                            firstCard = null;
+                            lock = false;
+                        }, 800);
+                    }
+                }
+            });
+            gameBoard.appendChild(card);
+        });
+    }
+
+    // Iniciar o jogo quando a página carregar
+    window.onload = iniciarJogo;
+</script>

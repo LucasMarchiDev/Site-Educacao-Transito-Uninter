@@ -1,0 +1,98 @@
+
+body {
+    font-family: 'Comic Sans MS', cursive, sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom, #f0f8ff, #d0f0ff);
+    color: #333;
+}
+
+header {
+    background-color: #ffffff;
+    color: #0099cc;
+    text-align: center;
+    padding: 1em;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.banner {
+    display: block;
+    width: 100%;
+    max-height: 250px;
+    object-fit: cover;
+    border-bottom: 4px solid #0099cc;
+}
+
+main {
+    padding: 20px;
+}
+
+.topicos article {
+    background-color: #fff8dc;
+    border-left: 8px solid #ff9800;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.quiz, .jogo {
+    margin-top: 40px;
+    background-color: #e1f5fe;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.quiz h2, .jogo h2 {
+    color: #0288d1;
+}
+
+button {
+    background-color: #4caf50;
+    color: white;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background-color: #45a049;
+}
+
+.memory-game {
+    display: grid;
+    grid-template-columns: repeat(4, 80px);
+    gap: 12px;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+.memory-card {
+    width: 80px;
+    height: 80px;
+    font-size: 2rem;
+    background-color: #fff176;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.memory-card.flipped {
+    background-color: #fffde7;
+}
+
+footer {
+    background-color: #ffffff;
+    color: #999;
+    text-align: center;
+    padding: 1em;
+    font-size: 0.9em;
+    margin-top: 40px;
+}
